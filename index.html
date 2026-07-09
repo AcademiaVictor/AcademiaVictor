@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misiunea Secretă</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="stars"></div>
+  <main class="phone">
+    <div class="topbar">
+      <span>🚀 Misiunea Secretă</span>
+      <span id="xp">0 XP</span>
+    </div>
+
+    <section class="screen active" data-step="0">
+      <div class="hero-orb">✨</div>
+      <p class="kicker">Top secret</p>
+      <h1>Ai fost ales pentru o misiune.</h1>
+      <p>Ajută-ne să inventăm aplicația pe care copiii chiar ar vrea să o folosească.</p>
+      <button onclick="nextStep(10)">Accept misiunea</button>
+    </section>
+
+    <section class="screen" data-step="1">
+      <div class="progress"><span style="width:16%"></span></div>
+      <p class="kicker">Nivelul 1</p>
+      <h2>👤 Cine e creatorul?</h2>
+      <input id="first_name" placeholder="Prenume, opțional" />
+      <input id="age" type="number" placeholder="Vârsta" />
+      <input id="grade" placeholder="Clasa" />
+      <input id="city" placeholder="Oraș" />
+      <button onclick="nextStep(15)">Continuă ⭐</button>
+    </section>
+
+    <section class="screen" data-step="2">
+      <div class="progress"><span style="width:32%"></span></div>
+      <p class="kicker">Nivelul 2</p>
+      <h2>🧠 Școala, pe bune</h2>
+      <label>Ce îți place cel mai mult la școală?</label>
+      <textarea id="placere_scoala"></textarea>
+      <label>Ce te plictisește cel mai tare?</label>
+      <textarea id="plictisitor"></textarea>
+      <button onclick="nextStep(15)">Nivel complet ✨</button>
+    </section>
+
+    <section class="screen" data-step="3">
+      <div class="progress"><span style="width:48%"></span></div>
+      <p class="kicker">Nivelul 3</p>
+      <h2>🕵️ Când te blochezi...</h2>
+      <p class="question">Când nu înțelegi ceva, ce faci prima dată?</p>
+      <div class="choices" data-name="cand_nu_inteleg">
+        <button>Profesor</button><button>Părinte</button><button>YouTube</button>
+        <button>ChatGPT</button><button>Google</button><button>Renunț</button>
+      </div>
+      <button onclick="nextStep(15)">Mai departe 🚀</button>
+    </section>
+
+    <section class="screen" data-step="4">
+      <div class="progress"><span style="width:64%"></span></div>
+      <p class="kicker">Nivelul 4</p>
+      <h2>🎮 Jocurile tale</h2>
+      <label>Care sunt cele 3 jocuri sau aplicații preferate?</label>
+      <textarea id="jocuri" placeholder="1.&#10;2.&#10;3."></textarea>
+      <p class="question">Ce te face să revii într-un joc?</p>
+      <div class="choices" data-name="motiv_joc">
+        <button>Niveluri</button><button>Medalii</button><button>Recompense</button>
+        <button>Poveste</button><button>Prieteni</button><button>Surprize</button>
+      </div>
+      <button onclick="nextStep(20)">Continuă 🎯</button>
+    </section>
+
+    <section class="screen" data-step="5">
+      <div class="progress"><span style="width:82%"></span></div>
+      <p class="kicker">Nivelul 5</p>
+      <h2>✨ Aplicația perfectă</h2>
+      <label>Ce ai vrea să vezi în primele 10 secunde?</label>
+      <textarea id="primele_10_sec"></textarea>
+      <label>Ce te face să închizi imediat o aplicație?</label>
+      <textarea id="inchide_app"></textarea>
+      <button onclick="nextStep(15)">Ultimul nivel 🏁</button>
+    </section>
+
+    <section class="screen" data-step="6">
+      <div class="progress"><span style="width:96%"></span></div>
+      <p class="kicker">Nivel final</p>
+      <h2>🪄 Bagheta magică</h2>
+      <label>Dacă ai putea adăuga UN singur lucru, care ar fi?</label>
+      <textarea id="adauga"></textarea>
+      <label>Dacă ai avea o baghetă magică, cum ar arăta aplicația perfectă?</label>
+      <textarea id="bagheta" class="big"></textarea>
+      <p class="question">Ai folosit vreodată ChatGPT?</p>
+      <div class="choices" data-name="chatgpt">
+        <button>Da</button><button>Nu</button><button>Nu știu sigur</button>
+      </div>
+      <button id="sendBtn" onclick="finishMission()">Trimite răspunsurile 🎉</button>
+      <p id="errorBox" class="error"></p>
+    </section>
+
+    <section class="screen success" data-step="7">
+      <div class="medal">🏅</div>
+      <h1>Misiune îndeplinită!</h1>
+      <p>Ai devenit <b>Creator Beta</b>.</p>
+      <p class="small">Mulțumim! Ideile tale chiar vor fi citite.</p>
+    </section>
+  </main>
+
+  <div id="confetti"></div>
+  <script src="script.js"></script>
+</body>
+</html>
