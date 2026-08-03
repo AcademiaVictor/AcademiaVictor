@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Mesajele corupte — Academia Victor</title>
+  <link rel="stylesheet" href="mission.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <main class="app" id="app">
+    <header class="topbar">
+      <a class="brand" href="../../index.html" aria-label="Înapoi la Academia Victor">
+        <span class="brand-mark">AV</span>
+        <span>Academia Victor</span>
+      </a>
+      <div class="stats" aria-label="Progres">
+        <span id="xp">0 XP</span>
+        <span id="key">Cheie 0/3</span>
+      </div>
+    </header>
+
+    <section class="mission-shell" aria-live="polite">
+      <div class="mission-head">
+        <div>
+          <p class="eyebrow" id="eyebrow">Misiunea 01</p>
+          <h1 id="mission-title">Mesajele corupte</h1>
+        </div>
+        <button class="sound-toggle" id="motion-toggle" type="button" aria-pressed="false">Mișcare redusă</button>
+      </div>
+
+      <div class="progress" aria-label="Progresul misiunii">
+        <span id="progress-bar"></span>
+      </div>
+
+      <div class="stage" id="stage"></div>
+    </section>
+  </main>
+
+  <template id="victor-template">
+    <div class="victor">
+      <div class="victor-avatar" aria-hidden="true">V</div>
+      <p class="victor-line"></p>
+    </div>
+  </template>
+
+  <script src="mission.js"></script>
+</body>
+</html>
